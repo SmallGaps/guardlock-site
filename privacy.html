@@ -1,69 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guard Lock privacy policy</title>
-<meta name="theme-color" content="#0d1730">
-<link rel="icon" href="favicon.png">
-<link rel="preload" href="fonts/red-hat-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/red-hat-text-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=2">
-</head>
-<body>
-<header class="site">
-  <img src="icon.png" alt=""><a class="home" href="./">Guard Lock</a>
-  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-</header>
-<main>
-<h1 class="page">Privacy policy</h1>
-<p class="small">Last updated 19 November 2026</p>
-
-<p>Guard Lock is made by Small Gaps, which is me. This covers both the Guard Lock Mac app and the Guard Lock iPhone app.</p>
-<p>I don't collect anything. There's no Guard Lock server, no account, no analytics, no ads and no tracking. Alerts, photos, videos and your Mac's location are encrypted on your Mac and can only be opened on your iPhone, and on the way they pass through your own private iCloud storage, which I can't see. The details are below.</p>
-
-<h2>What the apps do</h2>
-<p>The Mac app notices when your Mac is unlocked, woken, logged in to or shut down, when someone types a wrong password or tries a fingerprint it doesn't know, and when the lid is opened, the charger is unplugged, the Mac loses Wi-Fi, or a USB device or display is plugged in while it's locked. It sends an alert about each to your iPhone.</p>
-<p><strong>Camera.</strong> If you turn the options on, the alert can include a photo from the Mac's camera, and after a wrong password a few seconds of video (no sound; the microphone is never used). The Mac's built-in face detection counts how many faces are in the photo, on the Mac itself. It doesn't recognize who anyone is.</p>
-<p><strong>From the iPhone</strong> you can send commands back to the Mac: Lock Mac, Take Photo, Locate Mac, Sound Alarm and Pause Alerts for an Hour. The iPhone asks for Face ID before all of them except Lock Mac, and before Lock Mac too when you use it from a notification on the lock screen. You can also lock the Mac from the Apple Watch app and from a Control Center button. These commands travel the same way as the iPhone's, described below.</p>
-<p><strong>Location.</strong> Only if you turn on "Let my iPhone locate this Mac" in the Mac app, and only when you tap Locate Mac on your iPhone, the Mac asks macOS Location Services where it is and sends that, encrypted, to your iPhone. It never tracks your location in the background, and nothing is kept on the Mac.</p>
-<p><strong>Check-ins.</strong> Every few hours the Mac updates one small encrypted record that says it's still running and which version of Guard Lock it has, so your iPhone can warn you if it goes quiet.</p>
-
-<h2>What stays on each device</h2>
-<p><strong>Encryption keys.</strong> When you pair, the Mac and the iPhone each create their own keys. The private keys stay in that device's Keychain. On the iPhone they're stored as "this device only", which means they don't sync to iCloud Keychain and aren't part of backups.</p>
-<p><strong>Alert history, photos and videos.</strong> Alerts you've received, with their photos, videos and locations, are kept only on your iPhone, in the app's own protected storage, which can only be read while the iPhone is unlocked. Unpairing deletes them.</p>
-<p><strong>On the Mac</strong>, photos and videos taken for alerts are kept in a folder only your user account can read, and deleted after a week.</p>
-<p><strong>The iPhone camera</strong> is only used to scan the pairing code on your Mac's screen. Nothing it sees is recorded, kept or sent.</p>
-
-<h2>What goes through iCloud</h2>
-<p>Alerts, photos, videos, locations, check-ins, pairing replies and commands travel through the private CloudKit database in your own iCloud account, the one your Mac and iPhone are both signed in to. I have no access to it.</p>
-<p>Alerts, photos, videos, locations and commands are encrypted end to end with Apple's CryptoKit before they leave the device. Apple stores and delivers them but can't read them.</p>
-<p>As soon as your iPhone has received an alert, it deletes it from iCloud. Commands are deleted once the Mac has read them. The check-in record is overwritten each time, so there's only ever one.</p>
-<p>During pairing, the iPhone writes a pairing reply to the same database. It contains the iPhone's public keys and its device name, signed so the Mac can verify it.</p>
-<p>Apple can see that these records exist, how big they are and when they were created. Apple also delivers a push notification to your iPhone whose visible text is just "New alert from your Mac. Open Guard Lock to see it."; on your iPhone the app swaps that for the decrypted alert. iCloud and Apple push notifications are provided by Apple under Apple's Privacy Policy.</p>
-
-<h2>The ntfy.sh "doorbell"</h2>
-<p>When you tap Lock Mac, the iPhone also sends one empty request to ntfy.sh, a public notification service, so the Mac checks iCloud immediately instead of waiting. It goes to a random address that only your paired devices can work out. To hear that ping, the Mac keeps a connection open to ntfy.sh while it's awake. So ntfy.sh can see the Mac's IP address, when it's online and that it runs Guard Lock, and, for each ping, when it happened and the IP address it came from. ntfy.sh keeps each ping for about 12 hours. The ping is empty: it never contains your alerts, your commands or anything that identifies you, and it can't make your Mac do anything except check iCloud for a signed command. The command itself never passes through ntfy.sh. ntfy.sh is run by a third party under its own privacy policy.</p>
-
-<h2>Checking for updates (GitHub)</h2>
-<p>About once a day the Mac app asks GitHub, where the downloads live, what the newest version is. The request carries nothing about you or your Mac. GitHub only sees that someone asked and (as with any website) the IP address it came from, under GitHub's own privacy statement. If there's a newer version, the app downloads it from GitHub, checks that it's signed by me and notarized by Apple, and installs it while you're at the Mac. You can turn that off in the Guard Lock window and just get a link instead. The download is a plain request with nothing about you in it.</p>
-
-<h2>What I collect</h2>
-<p>Nothing. I don't run any servers that receive your data, and neither app contains analytics, crash reporting, advertising or tracking code. If you've chosen to share crash reports with developers in your iPhone's settings, Apple may pass anonymous crash logs to me through App Store Connect, the same as it does for every app. The iPhone app is bought through the App Store, which Apple handles under its own privacy policy; I never see your payment details.</p>
-
-<h2>Kids</h2>
-<p>Guard Lock isn't aimed at children, and it collects no data from anyone, children included.</p>
-
-<h2>Deleting your data</h2>
-<p>In the iPhone app, go to Settings › Unpair This iPhone. That deletes the keys, the alert history, photos and videos on the iPhone, along with everything Guard Lock stored in your iCloud. Then unpair on the Mac as well. Deleting the iPhone app also deletes its history, photos and videos.</p>
-
-<h2>If this changes</h2>
-<p>If this policy changes, I'll post the new version here with a new date.</p>
-
-<h2>Questions?</h2>
-<p>Privacy questions: <a href="mailto:smallgapsstudio@gmail.com">smallgapsstudio@gmail.com</a></p>
-</main>
-<footer>Guard Lock is made by Small Gaps. <a href="./">Home</a> <a href="support.html">Support</a></footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="https://smallgapsstudio.com/guardlock/privacy">
+<meta http-equiv="refresh" content="0; url=https://smallgapsstudio.com/guardlock/privacy">
+<script>location.replace("https://smallgapsstudio.com/guardlock/privacy"+location.search+location.hash)</script>
+<style>body{font:17px/1.5 -apple-system,sans-serif;background:#fff;color:#16202a;display:grid;place-items:center;min-height:100vh;margin:0;padding:0 20px}a{color:#053A4F}@media(prefers-color-scheme:dark){body{background:#0b1116;color:#e8eef2}a{color:#3092B5}}</style>
+</head><body><p>This page moved to <a href="https://smallgapsstudio.com/guardlock/privacy">https://smallgapsstudio.com/guardlock/privacy</a></p></body></html>
